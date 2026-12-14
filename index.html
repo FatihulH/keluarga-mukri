@@ -91,6 +91,37 @@ div#potret{border:0}
 .chips a{display:flex;align-items:center;gap:10px}
 .chips img,#hasil img{width:36px;height:36px;border-radius:3px 10px 3px 10px;object-fit:cover;flex:none;margin-block:-4px}
 #hasil a:has(img){display:flex;gap:10px;align-items:center}#hasil img{margin:0}
+.menu{display:flex;gap:4px;margin:0;font-size:17px;flex:0 1 auto}
+.menu a{display:flex;align-items:center;min-height:44px;padding:0 14px;color:#fff;text-decoration:none;border-radius:8px;font-weight:600}
+.menu a:hover{background:#fff2}.menu a[aria-current]{background:var(--lampu);color:#301e12}
+@media(max-width:760px){.menu{flex:1 1 100%}.menu a{flex:1;justify-content:center;background:#ffffff14}}
+.ev{border-top:2px solid var(--line);padding-block:24px 8px;margin-top:24px}
+.ev h3{font-size:24px;line-height:1.2;margin:0;overflow-wrap:break-word}
+.ev .top{align-items:flex-start;margin-bottom:8px}.ev .top>div:first-child{display:block;flex:1 1 300px}
+.ev p{margin:4px 0 0;max-width:65ch}.ev .cat{white-space:pre-line;overflow-wrap:anywhere}
+.ev .hps.yakin{background:#a3261b;color:#fff}
+.sorot{display:flex;gap:16px;align-items:center;background:var(--g4);color:#301e12;border-radius:6px 26px 6px 26px;padding:16px 20px;margin-block:16px;max-width:620px}
+.sorot a{color:inherit}.sorot img{width:72px;height:72px;border-radius:4px 18px 4px 18px;object-fit:cover;flex:none}
+.sorot b{display:block;font-size:22px;line-height:1.2;overflow-wrap:break-word}.sorot span{display:block}
+.ev summary{cursor:pointer;font-weight:600;padding:10px 0;min-height:44px}
+.giliran{list-style:none;margin:0;padding:0;max-width:860px}
+.giliran li{display:grid;grid-template-columns:28px 40px 1fr auto;gap:0 12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.giliran img{width:40px;height:40px;border-radius:3px 12px 3px 12px;object-fit:cover;grid-column:2;grid-row:1}
+.giliran .no{font-variant-numeric:tabular-nums;color:var(--soft)}
+.giliran .siapa{grid-column:3;overflow-wrap:anywhere}.giliran .kapan{grid-column:4;text-align:right}
+.giliran .lewat{color:var(--soft)}.giliran .nanti .kapan small{font-weight:700;color:var(--link)}
+@media(max-width:600px){.giliran .kapan{grid-column:3;text-align:left}.giliran img{align-self:start}.giliran .no{align-self:start;padding-top:2px}}
+dialog textarea{width:100%;font:inherit;font-size:16px;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:light-dark(#fff,#2b1c12);color:inherit;resize:vertical}
+#formEvent{width:min(600px,calc(100vw - 24px))}
+#ePeserta{list-style:none;margin:0 0 8px;padding:0}
+#ePeserta li{border-top:1px solid var(--line);padding:10px 0 4px}
+.orangnya{display:flex;gap:6px;align-items:center;margin-bottom:8px}.orangnya b{flex:1;overflow-wrap:anywhere;font-weight:600}
+.orangnya button{width:44px;border:0;background:var(--panel);color:inherit;flex:none}.orangnya button:hover{background:var(--g2);color:var(--on)}
+.orangnya button:disabled{opacity:.35;cursor:default;background:var(--panel);color:inherit}
+.sekali{display:flex;gap:8px;margin-bottom:14px}.sekali select{flex:1}#eKosong.yakin{background:#a3261b;color:#fff}
+#eSaran{list-style:none;margin:0 0 8px;padding:4px;background:var(--panel);border-radius:8px;max-height:260px;overflow:auto}
+#eSaran button{width:100%;text-align:left;border:0;background:none;color:inherit;padding:6px 10px}#eSaran button:hover,#eSaran button:focus{background:var(--g2);color:var(--on)}
+#eGalat{color:light-dark(#a3261b,#ffb4a6);margin:0 0 12px}
 #simpanan{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;background:var(--panel);border-radius:4px 18px 4px 18px;padding:16px 20px;margin-bottom:32px}
 #simpanan p{margin:0;flex:1 1 320px;max-width:62ch}
 #simpanan div{display:flex;flex-wrap:wrap;gap:8px}
@@ -152,12 +183,13 @@ td:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
  thead{display:none}tr{display:grid;grid-template-columns:1fr auto;padding-block:10px;border-bottom:1px solid var(--line)}
  td{border:0;padding:1px 8px 1px 0}td:nth-child(2){text-align:right;padding-right:0}td:last-child{text-align:right;padding-right:0}
 }
-@media print{.kelola,#simpanan,button#potret:not(:has(img)),.kb,.bar,.top div,nav,.n button,.foto{display:none!important}:root{color-scheme:light}.n,.stat div{print-color-adjust:exact;-webkit-print-color-adjust:exact}header,.kepala{background:none;color:#000}.hero{display:block}.who a{color:#000}.tree li{break-inside:avoid-page}}
+@media print{.menu,.ev button,.kelola,#simpanan,button#potret:not(:has(img)),.kb,.bar,.top div,nav,.n button,.foto{display:none!important}:root{color-scheme:light}.n,.stat div{print-color-adjust:exact;-webkit-print-color-adjust:exact}header,.kepala{background:none;color:#000}.hero{display:block}.who a{color:#000}.tree li{break-inside:avoid-page}}
 </style>
 </head>
 <body>
 <header class="band"><div class="in">
  <div class="bar">
+  <nav class="menu" aria-label="Menu utama"><a id="mSilsilah" href="#m-mukri">Silsilah</a><a id="mEvent" href="#/event">Event</a></nav>
   <div class="f"><label for="induk">Pilih induk keluarga</label><select id="induk"></select></div>
   <div class="f"><label for="cari">Cari nama anggota</label><input id="cari" type="search" autocomplete="off" placeholder="Ketik nama"><ul id="hasil" hidden=""></ul></div>
  </div>
@@ -171,6 +203,7 @@ td:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
 </div></div>
 <main class="band"><div class="in">
  <div id="simpanan" hidden=""><p id="status" role="status"></p><div><button class="utama" id="simpanLengkap">Simpan ke berkas</button><button class="biasa" id="simpanOnline">Buat versi online</button></div></div>
+ <section id="sEvent" hidden=""><div class="top"><h2 id="evJudul"></h2><div><button id="evTambah" hidden="">Tambah event</button></div></div><div id="evDaftar"></div></section>
  <section id="sTurunan"><div class="top"><h2>Garis turunan</h2><div><button id="buka">Buka semua</button><button id="tutup">Tutup semua</button><button id="cetak">Cetak</button></div></div><ul class="tree" id="tree"></ul></section>
  <section id="sSaudara"><h2>Saudara kandung</h2><div class="chips" id="saudara"></div></section>
  <section id="sKontak"><h2>Kontak keluarga</h2><table><thead><tr><th>Nama</th><th>Hubungan</th><th>Domisili</th><th>WhatsApp</th></tr></thead><tbody id="tabel"></tbody></table></section>
@@ -192,9 +225,29 @@ td:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
  <p id="galat" role="alert" hidden=""></p>
  <div class="aksi"><button type="button" class="biasa" id="batal">Batal</button><button class="utama">Simpan</button></div>
 </form></dialog>
+<dialog id="formEvent" aria-labelledby="eJudul"><form method="dialog">
+ <h2 id="eJudul"></h2>
+ <fieldset id="eJenisKotak"><legend><label for="eJenis">Jenis event</label></legend><select id="eJenis"><option value="arisan">Arisan bergilir</option><option value="acara">Acara lain (satu tanggal)</option></select></fieldset>
+ <fieldset><legend><label for="eNama">Nama event</label></legend><input id="eNama" autocomplete="off"></fieldset>
+ <div class="dua"><fieldset><legend><label for="eMulai" id="eMulaiLabel"></label></legend><input id="eMulai" type="date"></fieldset>
+ <fieldset><legend><label for="eJam">Jam</label></legend><input id="eJam" type="time"></fieldset></div>
+ <fieldset id="eTempatKotak"><legend><label for="eTempat">Tempat</label></legend><input id="eTempat" autocomplete="off"></fieldset>
+ <div id="eArisan">
+  <div class="dua"><fieldset><legend><label for="eJarak">Jarak antar giliran</label></legend><select id="eJarak"><option value="h1">Setiap bulan, hari yang sama</option><option value="b1">Setiap bulan, tanggal yang sama</option><option value="m1">Setiap minggu</option><option value="m2">Setiap 2 minggu</option><option value="b2">Setiap 2 bulan</option><option value="b3">Setiap 3 bulan</option><option value="b6">Setiap 6 bulan</option><option value="b12">Setiap tahun</option></select></fieldset>
+  <fieldset><legend><label for="eIuran">Iuran per giliran</label></legend><input id="eIuran" inputmode="numeric" autocomplete="off" placeholder="Rp100.000"></fieldset></div>
+  <fieldset><legend id="eJumlah"></legend><label for="eGrup">Tambah sekaligus</label><div class="sekali"><select id="eGrup"></select><button type="button" class="biasa" id="eGrupTambah">Tambah</button></div>
+   <label for="eCari">Tambah satu per satu</label><input id="eCari" type="search" autocomplete="off" placeholder="Ketik nama"><ul id="eSaran" hidden=""></ul>
+   <div class="sekali" id="eAlat"><button type="button" class="biasa" id="eKocok">Kocok urutan</button><button type="button" class="biasa" id="eKosong"></button></div>
+   <ol id="ePeserta"></ol><small id="eKocokKet">Yang diacak hanya giliran yang belum lewat. Tanggalnya tetap.</small></fieldset>
+ </div>
+ <fieldset><legend><label for="eCatatan">Catatan</label></legend><textarea id="eCatatan" rows="3"></textarea><small>Semua isian event tampil di situs online, termasuk iuran dan tempat.</small></fieldset>
+ <p id="eGalat" role="alert" hidden=""></p>
+ <div class="aksi"><button type="button" class="biasa" id="eBatal">Batal</button><button class="utama">Simpan</button></div>
+</form></dialog>
 <script>
 (async()=>{
 const DATA=[{"id":"m-mukri","n":"M. Mukri","f":"a9","d":"Alm"},{"id":"istri-1","n":"Jiah","p":"m-mukri","t":"istri","f":"a10","d":"Almh"},{"id":"mesnar","n":"Mesnar","p":"istri-1","d":"Alm","f":"a9"},{"id":"mesro","n":"Mesro","p":"istri-1","d":"Alm","f":"a9"},{"id":"anik","n":"Anik","p":"mesro"},{"id":"ana","n":"Ana","p":"mesro"},{"id":"adi","n":"Adi","p":"mesro"},{"id":"halimah","n":"Halimah","p":"mesro"},{"id":"keleng","n":"Keleng","p":"mesro"},{"id":"inung","n":"Inung","p":"mesro"},{"id":"rivin","n":"Rivin","p":"mesro"},{"id":"srik","n":"Srik","p":"mesro"},{"id":"jannah","n":"Jannah","p":"m-mukri","t":"istri","f":"a10","d":"Almh"},{"id":"rukiyanna","n":"Rukiyanna","p":"jannah","d":"Almh","s":["Alm M Najib Purba"],"f":"a10"},{"id":"shahibuzzimmah-purba","n":"Shahibuzzimmah Purba","p":"rukiyanna","r":"Tg Morawa","s":["Shabariah"],"f":"a9"},{"id":"ulva-ghinyana-purba","n":"Ulva Ghinyana Purba","p":"shahibuzzimmah-purba","s":["Bambang Suriansyah Nasution"],"f":"a4"},{"id":"ummy-fithriyana-purba","n":"Ummy Fithriyana Purba","p":"shahibuzzimmah-purba","s":["M Fatwa Lubis"],"f":"a4"},{"id":"fatihul-hikmy-purba","n":"Fatihul Hikmy Purba","p":"shahibuzzimmah-purba","s":["Fachrani Mahfuza"],"f":"a3"},{"id":"m-jailul-fahmy-purba","n":"M. Jailul Fahmy Purba","p":"shahibuzzimmah-purba","s":["Nanda Sabrina"],"f":"a3"},{"id":"abul-harits-purba","n":"Abul Harits Purba","p":"rukiyanna","r":"Huta Bayu","f":"a1"},{"id":"syariful-amri-purba","n":"Syariful Amri Purba","p":"abul-harits-purba"},{"id":"syarifah-hanum-purba","n":"Syarifah Hanum Purba","p":"abul-harits-purba"},{"id":"rafiqatul-husna-purba","n":"Rafiqatul Husna Purba","p":"abul-harits-purba"},{"id":"rina-prihatini-purba","n":"Rina Prihatini Purba","p":"abul-harits-purba"},{"id":"khairul-akbar-purba","n":"Khairul Akbar Purba","p":"abul-harits-purba"},{"id":"reza-firmansyah-purba","n":"Reza Firmansyah Purba","p":"abul-harits-purba"},{"id":"khairul-amani-purba","n":"Khairul Amani Purba","p":"abul-harits-purba","d":"Alm"},{"id":"azwar-anas-purba","n":"Azwar Anas Purba","p":"abul-harits-purba"},{"id":"nurainun-purba","n":"Nurainun Purba","p":"rukiyanna","r":"Huta Bayu"},{"id":"zul-afkar","n":"Zul Afkar","p":"nurainun-purba"},{"id":"isbat","n":"Isbat","p":"nurainun-purba"},{"id":"asni-rafita","n":"Asni Rafita","p":"nurainun-purba"},{"id":"fery-idham","n":"Fery Idham","p":"nurainun-purba"},{"id":"aprilansyah","n":"Aprilansyah","p":"nurainun-purba"},{"id":"friska-julianti","n":"Friska Julianti","p":"nurainun-purba"},{"id":"nurasiyah-purba","n":"Nurasiyah Purba","p":"rukiyanna","r":"Tg Morawa"},{"id":"nurul-wulanda","n":"Nurul Wulanda","p":"nurasiyah-purba"},{"id":"fitri-febrianti","n":"Fitri Febrianti","p":"nurasiyah-purba"},{"id":"m-rifky-vinanda","n":"M. Rifky Vinanda","p":"nurasiyah-purba"},{"id":"siti-mariani-purba","n":"Siti Mariani Purba","p":"rukiyanna","r":"Partimbalan"},{"id":"ali-wahdana-damanik","n":"Ali Wahdana Damanik","p":"siti-mariani-purba"},{"id":"syahrianda-damanik","n":"Syahrianda Damanik","p":"siti-mariani-purba"},{"id":"adinda-safitri-damanik","n":"Adinda Safitri Damanik","p":"siti-mariani-purba"},{"id":"arief-rizqi-damanik","n":"Arief Rizqi Damanik","p":"siti-mariani-purba"},{"id":"mansyur-purba","n":"Mansyur Purba","p":"rukiyanna","r":"Duri"},{"id":"abu-umair-purba","n":"Abu Umair Purba","p":"mansyur-purba"},{"id":"fadiah-humairoh-purba","n":"Fadiah Humairoh Purba","p":"mansyur-purba"},{"id":"siti-zaitun-purba","n":"Siti Zaitun Purba","p":"rukiyanna","r":"Tg Morawa"},{"id":"m-alzaifani","n":"M. Alzaifani","p":"siti-zaitun-purba"},{"id":"abi-hilman-al-wafi","n":"Abi Hilman Al Wafi","p":"siti-zaitun-purba"},{"id":"abdul-rasyid-purba","n":"Abdul Rasyid Purba","p":"rukiyanna","r":"Bagan Batu"},{"id":"muhammad-ihsan-purba","n":"Muhammad Ihsan Purba","p":"rukiyanna","r":"Perawang"},{"id":"dimas-athaillah-purba","n":"Dimas Athaillah Purba","p":"muhammad-ihsan-purba"},{"id":"bagaskhara-rahagi-purba","n":"Bagaskhara Rahagi Purba","p":"muhammad-ihsan-purba"},{"id":"masnun-purba","n":"Masnun Purba","p":"rukiyanna","r":"Tg Pura"},{"id":"ivana-maulida-husna","n":"Ivana Maulida Husna","p":"masnun-purba"},{"id":"adnan","n":"Adnan","p":"jannah","d":"Alm","f":"a9"},{"id":"darwin","n":"Darwin","p":"adnan"},{"id":"butet","n":"Butet","p":"adnan"},{"id":"idum","n":"Idum","p":"adnan"},{"id":"farida-hanum","n":"Farida Hanum","p":"adnan"},{"id":"harkanik","n":"Harkanik","p":"adnan"},{"id":"harmaen","n":"Harmaen","p":"adnan"},{"id":"ilyas","n":"Ilyas","p":"jannah","d":"Alm","f":"a9"},{"id":"m-jailani","n":"M. Jailani","p":"ilyas","d":"Alm","f":"a9"},{"id":"m-nawawi","n":"M. Nawawi","p":"m-jailani"},{"id":"latifah-nur","n":"Latifah Nur","p":"m-jailani"},{"id":"nurlaili-syafrida","n":"Nurlaili Syafrida","p":"m-jailani"},{"id":"nur-fadilah","n":"Nur Fadilah","p":"m-jailani","d":"Almh"},{"id":"ashabul","n":"Ashabul","p":"ilyas","r":"Huta Bayu","f":"a9"},{"id":"m-as-ari-helmi","n":"M. As'ari Helmi","p":"ashabul"},{"id":"m-asyim-as-ari","n":"M. Asyim As'ari","p":"ashabul"},{"id":"laila-muzdalifah","n":"Laila Muzdalifah","p":"ashabul"},{"id":"rapiatul-afidah","n":"Rapiatul Afidah","p":"ashabul"},{"id":"tutiani","n":"Tutiani","p":"ilyas","d":"Almh"},{"id":"m-basri-hsb","n":"M. Basri Hsb","p":"tutiani"},{"id":"elfrida-hsb","n":"Elfrida Hsb","p":"tutiani"},{"id":"m-nizar-hsb","n":"M. Nizar Hsb","p":"tutiani"},{"id":"wardhatul-hasanah-hsb","n":"Wardhatul Hasanah Hsb","p":"tutiani"},{"id":"ilhamuddin","n":"Ilhamuddin","p":"ilyas","r":"Lima puluh"},{"id":"nahda-muhammat-iqbal","n":"Nahda Muhammat Iqbal","p":"ilhamuddin"},{"id":"irsyadil-uzma","n":"Irsyadil Uzma","p":"ilhamuddin"},{"id":"aghnia-malia-rahma","n":"Aghnia Malia Rahma","p":"ilhamuddin"},{"id":"nurhidayana","n":"Nurhidayana","p":"ilyas","r":"Perdangan"},{"id":"raudhatul-jannah","n":"Raudhatul Jannah","p":"nurhidayana"},{"id":"mhd-alyful-mahya","n":"Mhd Alyful Mahya","p":"nurhidayana"},{"id":"nurisah","n":"Nurisah","p":"ilyas","r":"Partibalan"},{"id":"annisah-alwahidah","n":"Annisah Alwahidah","p":"nurisah"},{"id":"mawar-dami-almasyuri","n":"Mawar Dami Almasyuri","p":"nurisah"},{"id":"arjuna-ardan-syam","n":"Arjuna Ardan Syam","p":"nurisah"},{"id":"nurul-hadi","n":"Nurul Hadi","p":"ilyas","r":"Aek Nabara"},{"id":"nanda","n":"Nanda","p":"nurul-hadi"},{"id":"malika","n":"Malika","p":"nurul-hadi"},{"id":"nurbaiti","n":"Nurbaiti","p":"ilyas","r":"Kota Pinang"},{"id":"eko","n":"Eko","p":"nurbaiti"},{"id":"adhawiyah","n":"Adhawiyah","p":"nurbaiti"},{"id":"marwah-azahara","n":"Marwah Azahara","p":"nurbaiti"},{"id":"mashuril-anuar","n":"Mashuril Anuar","p":"ilyas","r":"Huta Bayu"},{"id":"nasya","n":"Nasya","p":"mashuril-anuar"},{"id":"askana","n":"Askana","p":"mashuril-anuar"},{"id":"ibnu-arobi","n":"Ibnu Arobi","p":"ilyas","r":"Huta Bayu"},{"id":"fuadi","n":"Fuadi","p":"ibnu-arobi"},{"id":"ihsan","n":"Ihsan","p":"ibnu-arobi"},{"id":"roro","n":"Roro","p":"ibnu-arobi"},{"id":"sarmi","n":"Sarmi","p":"m-mukri","t":"istri","f":"a10","d":"Almh"},{"id":"m-yahya","n":"M. Yahya","p":"sarmi","d":"Alm","f":"a9"},{"id":"sulastri","n":"Sulastri","p":"m-yahya","r":"Tanjung Balai"},{"id":"m-yunus","n":"M. Yunus","p":"m-yahya","r":"Kerawang"},{"id":"m-yasin","n":"M. Yasin","p":"m-yahya","r":"Huta Bayu"},{"id":"ratna-wati","n":"Ratna Wati","p":"m-yahya","r":"Huta Bayu"},{"id":"m-yusuf","n":"M. Yusuf","p":"m-yahya","r":"Sabang"},{"id":"ratna","n":"Ratna","p":"m-yahya","r":"Sabang"},{"id":"sri-dewi","n":"Sri Dewi","p":"m-yahya","r":"Bireun"},{"id":"siti-aisyah","n":"Siti Aisyah","p":"sarmi","d":"Almh","f":"a10"},{"id":"hamidah","n":"Hamidah","p":"siti-aisyah","r":"Klang,Malaysia"},{"id":"khairul-azhar","n":"Khairul Azhar","p":"hamidah"},{"id":"nurul-waheeda","n":"Nurul Waheeda","p":"hamidah"},{"id":"kamarul-bahren","n":"Kamarul Bahren","p":"hamidah"},{"id":"hadi-salam-budi","n":"Hadi Salam Budi","p":"siti-aisyah","r":"Pekanbaru"},{"id":"khairil-huda","n":"Khairil Huda","p":"hadi-salam-budi"},{"id":"naura","n":"Naura","p":"hadi-salam-budi"},{"id":"nayla","n":"Nayla","p":"hadi-salam-budi"},{"id":"nuun-aini","n":"Nuun Aini","p":"hadi-salam-budi"},{"id":"ira-hanum","n":"Ira Hanum","p":"siti-aisyah","r":"Medan"},{"id":"ahmad-luthfi-siregar","n":"Ahmad Luthfi Siregar","p":"ira-hanum"},{"id":"arif-sabana","n":"Arif Sabana","p":"siti-aisyah","r":"Perdagangn"},{"id":"ahmad-rizali","n":"Ahmad Rizali","p":"arif-sabana"},{"id":"m-daffa","n":"M. Daffa","p":"arif-sabana"},{"id":"natasya","n":"Natasya","p":"arif-sabana"},{"id":"naysila","n":"Naysila","p":"arif-sabana"},{"id":"nurjannah","n":"Nurjannah","p":"siti-aisyah","r":"Huta Bayu"},{"id":"nursyafiqa-azwa","n":"Nursyafiqa Azwa","p":"nurjannah"},{"id":"m-azril-ilham","n":"M. Azril Ilham","p":"nurjannah"},{"id":"uwais-alqorni","n":"Uwais Alqorni","p":"nurjannah"},{"id":"m-idris","n":"M. Idris","p":"sarmi","d":"Alm","f":"a9"},{"id":"zulfikri","n":"Zulfikri","p":"m-idris","r":"Bagan Batu","f":"a11"},{"id":"virna-amalia","n":"Virna Amalia","p":"zulfikri"},{"id":"fazril-maulana","n":"Fazril Maulana","p":"zulfikri"},{"id":"azmi-fadillah","n":"Azmi Fadillah","p":"zulfikri"},{"id":"falisa-adiba","n":"Falisa Adiba","p":"zulfikri"},{"id":"juliana","n":"Juliana","p":"m-idris","r":"Dolok Masihul"},{"id":"lailan-hilwana-hrp","n":"Lailan Hilwana Hrp","p":"juliana"},{"id":"maria-ulfa","n":"Maria Ulfa","p":"m-idris","r":"Huta Bayu"},{"id":"farisa-eka-salwa","n":"Farisa Eka Salwa","p":"maria-ulfa"},{"id":"nadira-hasanah","n":"Nadira Hasanah","p":"maria-ulfa"},{"id":"safira-hasanah","n":"Safira Hasanah","p":"maria-ulfa"},{"id":"sarah-dina","n":"Sarah Dina","p":"maria-ulfa"},{"id":"mardianto","n":"Mardianto","p":"m-idris","r":"Huta Bayu"},{"id":"m-fadlan","n":"M. Fadlan","p":"mardianto"},{"id":"kanesa-humairah","n":"Kanesa Humairah","p":"mardianto"},{"id":"masyitah","n":"Masyitah","p":"m-idris","r":"Huta Bayu"},{"id":"aulya-syahira-sinulingga","n":"Aulya Syahira Sinulingga","p":"masyitah"},{"id":"m-alfarizi-sinulingga","n":"M. Alfarizi Sinulingga","p":"masyitah"},{"id":"adzkira-humairah-sinulingga","n":"Adzkira Humairah Sinulingga","p":"masyitah"},{"id":"zulfirman","n":"Zulfirman","p":"m-idris","r":"Medan"},{"id":"dhirga-syabil-ahnaf","n":"Dhirga Syabil Ahnaf","p":"zulfirman"},{"id":"nuraini","n":"Nuraini","p":"sarmi","d":"Almh","f":"a10"},{"id":"nurmah","n":"Nurmah","p":"sarmi","d":"Almh","f":"a10"},{"id":"andi-ansyah","n":"Andi Ansyah","p":"nurmah","r":"Huta Bandar Hobun"},{"id":"pradipta-naufal-as","n":"Pradipta Naufal AS","p":"andi-ansyah"},{"id":"khairi-nadhir-as","n":"Khairi Nadhir AS","p":"andi-ansyah"},{"id":"khairul-azhar-2","n":"Khairul Azhar","p":"nurmah","r":"Jakarta"},{"id":"sri-fitri-ayu","n":"Sri Fitri Ayu","p":"nurmah","r":"Lampung"},{"id":"zayd-harun-zulmi-hasibuan","n":"Zayd Harun Zulmi Hasibuan","p":"sri-fitri-ayu"},{"id":"nadipa-br-hasibuan","n":"Nadipa Br Hasibuan","p":"sri-fitri-ayu"},{"id":"yushari","n":"Yushari","p":"nurmah","r":"Huta Bayu"},{"id":"nurlela","n":"Nurlela","p":"sarmi","f":"a10"},{"id":"rizky-alfatan","n":"Rizky Alfatan","p":"nurlela"},{"id":"dwi-rizka-amelia","n":"Dwi Rizka Amelia","p":"nurlela"},{"id":"alya-syahila","n":"Alya Syahila","p":"nurlela"}];
+const EVEN=[{"id":"emxna9hry","j":"arisan","n":"Arisan Keluarga Besar mukri","t":"08:00","c":"","i":100000,"a":"b12","g":[{"o":"zulfirman","n":"Zulfirman","w":"2026-12-19","l":"Medan"},{"o":"nurul-hadi","n":"Nurul Hadi","w":"2027-12-19","l":"Aek Nabara"},{"o":"yushari","n":"Yushari","w":"2028-12-19","l":"Huta Bayu"},{"o":"anik","n":"Anik","w":"2029-12-19","l":""},{"o":"keleng","n":"Keleng","w":"2030-12-19","l":""},{"o":"m-yunus","n":"M. Yunus","w":"2031-12-19","l":"Kerawang"},{"o":"nurhidayana","n":"Nurhidayana","w":"2032-12-19","l":"Perdangan"},{"o":"nurisah","n":"Nurisah","w":"2033-12-19","l":"Partibalan"},{"o":"inung","n":"Inung","w":"2034-12-19","l":""},{"o":"idum","n":"Idum","w":"2035-12-19","l":""},{"o":"siti-mariani-purba","n":"Siti Mariani Purba","w":"2036-12-19","l":"Partimbalan"},{"o":"harmaen","n":"Harmaen","w":"2037-12-19","l":""},{"o":"khairul-azhar-2","n":"Khairul Azhar","w":"2038-12-19","l":"Jakarta"},{"o":"nurjannah","n":"Nurjannah","w":"2039-12-19","l":"Huta Bayu"},{"o":"adi","n":"Adi","w":"2040-12-19","l":""},{"o":"mashuril-anuar","n":"Mashuril Anuar","w":"2041-12-19","l":"Huta Bayu"},{"o":"maria-ulfa","n":"Maria Ulfa","w":"2042-12-19","l":"Huta Bayu"},{"o":"butet","n":"Butet","w":"2043-12-19","l":""},{"o":"hamidah","n":"Hamidah","w":"2044-12-19","l":"Klang,Malaysia"},{"o":"nurainun-purba","n":"Nurainun Purba","w":"2045-12-19","l":"Huta Bayu"},{"o":"sulastri","n":"Sulastri","w":"2046-12-19","l":"Tanjung Balai"},{"o":"ira-hanum","n":"Ira Hanum","w":"2047-12-19","l":"Medan"},{"o":"srik","n":"Srik","w":"2048-12-19","l":""},{"o":"siti-zaitun-purba","n":"Siti Zaitun Purba","w":"2049-12-19","l":"Tg Morawa"},{"o":"sri-fitri-ayu","n":"Sri Fitri Ayu","w":"2050-12-19","l":"Lampung"},{"o":"rivin","n":"Rivin","w":"2051-12-19","l":""},{"o":"zulfikri","n":"Zulfikri","w":"2052-12-19","l":"Bagan Batu"},{"o":"arif-sabana","n":"Arif Sabana","w":"2053-12-19","l":"Perdagangn"},{"o":"m-yasin","n":"M. Yasin","w":"2054-12-19","l":"Huta Bayu"},{"o":"mansyur-purba","n":"Mansyur Purba","w":"2055-12-19","l":"Duri"},{"o":"masyitah","n":"Masyitah","w":"2056-12-19","l":"Huta Bayu"},{"o":"ratna","n":"Ratna","w":"2057-12-19","l":"Sabang"},{"o":"ratna-wati","n":"Ratna Wati","w":"2058-12-19","l":"Huta Bayu"},{"o":"darwin","n":"Darwin","w":"2059-12-19","l":""},{"o":"alya-syahila","n":"Alya Syahila","w":"2060-12-19","l":""},{"o":"masnun-purba","n":"Masnun Purba","w":"2061-12-19","l":"Tg Pura"},{"o":"nurbaiti","n":"Nurbaiti","w":"2062-12-19","l":"Kota Pinang"},{"o":"juliana","n":"Juliana","w":"2063-12-19","l":"Dolok Masihul"},{"o":"harkanik","n":"Harkanik","w":"2064-12-19","l":""},{"o":"halimah","n":"Halimah","w":"2065-12-19","l":""},{"o":"ibnu-arobi","n":"Ibnu Arobi","w":"2066-12-19","l":"Huta Bayu"},{"o":"ashabul","n":"Ashabul","w":"2067-12-19","l":"Huta Bayu"},{"o":"muhammad-ihsan-purba","n":"Muhammad Ihsan Purba","w":"2068-12-19","l":"Perawang"},{"o":"m-yusuf","n":"M. Yusuf","w":"2069-12-19","l":"Sabang"},{"o":"farida-hanum","n":"Farida Hanum","w":"2070-12-19","l":""},{"o":"mardianto","n":"Mardianto","w":"2071-12-19","l":"Huta Bayu"},{"o":"dwi-rizka-amelia","n":"Dwi Rizka Amelia","w":"2072-12-19","l":""},{"o":"shahibuzzimmah-purba","n":"Shahibuzzimmah Purba","w":"2073-12-19","l":"Tg Morawa"},{"o":"abdul-rasyid-purba","n":"Abdul Rasyid Purba","w":"2074-12-19","l":"Bagan Batu"},{"o":"andi-ansyah","n":"Andi Ansyah","w":"2075-12-19","l":"Huta Bandar Hobun"},{"o":"sri-dewi","n":"Sri Dewi","w":"2076-12-19","l":"Bireun"},{"o":"hadi-salam-budi","n":"Hadi Salam Budi","w":"2077-12-19","l":"Pekanbaru"},{"o":"ilhamuddin","n":"Ilhamuddin","w":"2078-12-19","l":"Lima puluh"},{"o":"rizky-alfatan","n":"Rizky Alfatan","w":"2079-12-19","l":""},{"o":"nurasiyah-purba","n":"Nurasiyah Purba","w":"2080-12-19","l":"Tg Morawa"},{"o":"abul-harits-purba","n":"Abul Harits Purba","w":"2081-12-19","l":"Huta Bayu"},{"o":"ana","n":"Ana","w":"2082-12-19","l":""}]}];
 const EDIT=false; // versi online memakai false
 const ASLI=EDIT?'<!DOCTYPE html>\n'+document.documentElement.outerHTML:'';
 const $=i=>document.getElementById(i),REL=['','Anak','Cucu','Cicit','Piut'],rel=g=>REL[g]||'Generasi ke-'+g;
@@ -203,6 +256,7 @@ const P={};DATA.forEach(p=>P[p.id]=p);
 const root=DATA[0],KOSONG='Istri (nama belum tercatat)';
 
 // perubahan disimpan di browser sampai dimasukkan ke berkas. Isi catatan: id, p (induk), t, n (nama), d (Alm/Almh),
+// event memakai id berawalan "/": {id:'/'+id, ev:isi event, u} atau buang:true
 // h (HP), r (domisili), s (pasangan), f (foto), u (waktu ubah), atau buang:true untuk anggota yang dihapus
 let gudang=null,berubah=0;
 const janji=q=>new Promise((y,t)=>{q.onsuccess=()=>y(q.result);q.onerror=()=>t(q.error)});
@@ -212,7 +266,10 @@ const keluarkan=p=>{DATA.splice(DATA.indexOf(p),1);delete P[p.id]};
 if(EDIT)try{
  const q=indexedDB.open('keluarga-mukri',1);q.onupgradeneeded=()=>q.result.createObjectStore('ubah',{keyPath:'id'});
  gudang=await janji(q);
- const X=(await catatan()).sort((a,b)=>a.u-b.u);
+ const semuaX=(await catatan()).sort((a,b)=>a.u-b.u),X=semuaX.filter(x=>x.id[0]!=='/');
+ for(const x of semuaX){if(x.id[0]!=='/')continue;
+  const i=EVEN.findIndex(e=>'/'+e.id===x.id);if(i<0?x.buang:!(x.u>(EVEN[i].u||0)))continue;
+  if(x.buang)EVEN.splice(i,1);else if(i<0)EVEN.push(x.ev);else EVEN[i]=x.ev;berubah++}
  for(const x of X){const p=P[x.id];if(x.buang||p&&!(x.u>(p.u||0)))continue;
   if(p)terap(p,x);else if(x.p&&x.n){const b=P[x.id]={id:x.id};terap(b,x);DATA.push(b)}else continue;
   berubah++}
@@ -287,8 +344,36 @@ const pulihkan=t=>cabang().forEach(b=>{if(b.dataset.i in t)setel(b,t[b.dataset.i
 const semua=o=>{cabang().forEach((b,i)=>setel(b,o||i===0));masuk('#tree',0)};
 $('buka').onclick=()=>semua(true);$('tutup').onclick=()=>semua(false);$('cetak').onclick=()=>print();
 
+// Event: {id, j:'arisan'|'acara', n (nama), t (jam), c (catatan), u}; acara: w (tanggal), l (tempat);
+// arisan: i (iuran), a (jarak giliran), g (giliran: [{o (id anggota), n (nama), w (tanggal), l (tempat)}])
+const EV='/event',iso=t=>[t.getFullYear(),t.getMonth()+1,t.getDate()].map(x=>String(x).padStart(2,'0')).join('-'),hariIni=()=>iso(new Date());
+const tgl=w=>w?new Date(w+'T00:00').toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'}):'Tanggal belum ditentukan';
+const lagi=w=>{const n=Math.round((new Date(w+'T00:00')-new Date(hariIni()+'T00:00'))/864e5);return n<0?'Sudah lewat':n?n===1?'Besok':n+' hari lagi':'Hari ini'};
+const namaG=x=>P[x.o]?nama(P[x.o]):x.n,tautG=x=>P[x.o]?link(P[x.o]):esc(x.n);
+const tanggalE=e=>e.j==='arisan'?e.g.map(x=>x.w):[e.w];
+const berikut=e=>tanggalE(e).filter(w=>w&&w>=hariIni()).sort()[0]||'';
+const usaiE=e=>tanggalE(e).every(w=>w&&w<hariIni());
+const kartu=e=>{
+ const w=berikut(e),ar=e.j==='arisan',k=ar?e.g.findIndex(x=>w?x.w===w:!x.w):-1,s=e.g?.[k],jam=e.t?'pukul '+e.t.replace(':','.'):'';
+ const info=ar?['Arisan bergilir',e.g.length+' peserta',e.i&&'iuran Rp'+e.i.toLocaleString('id-ID'),jam]:[tgl(e.w),jam,e.w&&lagi(e.w)];
+ return`<article class="ev"><div class="top"><div><h3>${esc(e.n)}</h3><p>${info.filter(Boolean).map(esc).join(', ')}</p>${!ar&&e.l?`<p>Tempat: ${esc(e.l)}</p>`:''}${e.c?`<p class="cat">${esc(e.c)}</p>`:''}</div>${EDIT?`<div><button data-ubah="${esc(e.id)}">Ubah</button><button class="hps" data-hapus="${esc(e.id)}">Hapus</button></div>`:''}</div>`
+ +(s?`<div class="sorot">${P[s.o]?muka(P[s.o]):''}<div><span>Giliran berikutnya</span><b>${tautG(s)}</b><span>${tgl(s.w)}${s.w?' ('+lagi(s.w).toLowerCase()+')':''}</span>${s.l?`<span>${esc(s.l)}</span>`:''}</div></div>`:'')
+ +(ar?`<details${e.g.length>12?'':' open'}><summary>Semua giliran (${e.g.length})</summary><ol class="giliran">${e.g.map((x,i)=>{const l=x.w&&x.w<hariIni();return`<li class="${l?'lewat':i===k?'nanti':''}"><span class="no">${i+1}</span>${P[x.o]?muka(P[x.o]):''}<span class="siapa">${tautG(x)}${x.l?`<small>${esc(x.l)}</small>`:''}</span><span class="kapan">${tgl(x.w)}${l?'<small>Selesai</small>':i===k?'<small>Berikutnya</small>':''}</span></li>`}).join('')}</ol></details>`:'')+'</article>'};
+const tampilEvent=()=>{
+ document.title='Event keluarga '+nama(root);
+ for(const i of['jalur','stat','tree','pasangan','kontak'])$(i).innerHTML='';
+ for(const i of['potret','pasangan','kontak','kelola','sTurunan','sSaudara','sKontak'])$(i).hidden=true;
+ $('judul').textContent='Event keluarga';$('ket').textContent='Jadwal arisan dan acara keluarga besar '+root.n+'.';
+ const o=$('lain');o.hidden=true;o.value='';o.textContent='Pilih nama';$('induk').value='';
+ const depan=EVEN.filter(e=>!usaiE(e)).sort((a,b)=>(berikut(a)||'9').localeCompare(berikut(b)||'9')),lalu=EVEN.filter(usaiE).sort((a,b)=>tanggalE(b).sort().pop().localeCompare(tanggalE(a).sort().pop()));
+ $('evJudul').textContent='Akan datang';$('evTambah').hidden=!EDIT;
+ $('evDaftar').innerHTML=(depan.map(kartu).join('')||`<p>Belum ada event yang dijadwalkan.${EDIT?' Klik Tambah event untuk membuat arisan atau acara.':''}</p>`)+(lalu.length?`<h2 style="margin-top:44px">Sudah selesai</h2>${lalu.map(kartu).join('')}`:'');
+ $('kb').hidden=false;const d=history.state?.i>0&&P[history.state.dari]||root;$('kembaliKe').textContent='Kembali ke '+nama(d)};
+
 const tanpaNama=p=>p.t==='istri'&&p.id.startsWith('istri-');
 const tampil=()=>{
+ const ev=idHash()===EV;$('sEvent').hidden=!ev;$('mEvent').toggleAttribute('aria-current',ev);$('mSilsilah').toggleAttribute('aria-current',!ev);
+ if(ev)return tampilEvent();
  const f=P[decodeURIComponent(location.hash.slice(1))]||root,T=turunan(f),jml=Array.from({length:Math.max(0,...T.map(t=>t.g))},(_,i)=>i+1).map(g=>T.filter(t=>t.g===g&&t.c.t!=='istri').length);
  document.title=(f.k.length?'Keluarga ':'')+nama(f);
  $('jalur').innerHTML=leluhur(f).map(link).concat(f===root?[]:`<b>${esc(nama(f))}</b>`).join('<span>›</span>');
@@ -308,12 +393,12 @@ const tampil=()=>{
  $('sSaudara').hidden=!s.length;$('saudara').innerHTML=s.map(x=>`<a href="#${x.id}">${muka(x)}${esc(nama(x))}</a>`).join('');
  const K=T.filter(t=>t.c.h);$('sKontak').hidden=!K.length;
  $('tabel').innerHTML=K.map(({c,g})=>`<tr><td>${link(c)}</td><td>${c.t==='istri'?'Istri':rel(g)}</td><td>${esc(c.r||'–')}</td><td>${wa(c.h)}</td></tr>`).join('');
- const kb=$('kb');kb.hidden=f===root;if(f!==root){const tuju=P[history.state.i>0&&history.state.dari]||P[f.p];$('kembaliKe').textContent='Kembali ke '+nama(tuju)}};
+ const kb=$('kb');kb.hidden=f===root;if(f!==root){const tuju=P[history.state.i>0&&history.state.dari]||P[f.p];$('kembaliKe').textContent='Kembali ke '+(history.state.i>0&&history.state.dari===EV?'Event keluarga':nama(tuju))}};
 
 // riwayat: tombol Kembali mengembalikan halaman, posisi gulir, dan cabang yang terbuka
 history.scrollRestoration='manual';
 const simpan={};let kini=0,idKini='',ganti=false;
-const idHash=()=>(P[decodeURIComponent(location.hash.slice(1))]||root).id;
+const idHash=()=>{const h=decodeURIComponent(location.hash.slice(1));return h===EV?EV:(P[h]||root).id};
 const pindah=()=>{
  simpan[kini]={y:scrollY,buka:terbuka(),id:idKini};
  const lama=kini;
@@ -326,7 +411,7 @@ const pindah=()=>{
  masuk('.who>:not(.kb),.stat,main section',mundur?-32:32)};
 // tombol ikut mengambang saat tempat asalnya tidak terlihat
 const pantau=new IntersectionObserver(([e])=>$('kembali').classList.toggle('apung',!e.isIntersecting));pantau.observe($('kb'));
-$('kembali').onclick=()=>{if(history.state.i>0)history.back();else{ganti=true;location.replace('#'+P[idKini].p)}};
+$('kembali').onclick=()=>{if(history.state.i>0)history.back();else{ganti=true;location.replace('#'+(P[idKini]?.p||root.id))}};
 $('judul').style.outline='none';
 if(history.state?.i===undefined)history.replaceState({i:0},'');
 kini=history.state.i;idKini=idHash();
@@ -406,18 +491,104 @@ function pengisian(){
   const aman=await catat(d);proses=false;
   if(baru){const o={id:d.id,k:[]};terap(o,d);DATA.push(o);P[o.id]=o;P[o.p].k.push(o);selesai(aman,nama(o)+' sudah ditambahkan.')}
   else{terap(orang,d);selesai(aman,'Data '+nama(orang)+' sudah diubah.')}};
+ // event: hanya ada di halaman admin
+ const fe=$('formEvent');let ev,G=[],diubah=false;
+ const galatE=(s,i)=>{$('eGalat').textContent=s;$('eGalat').hidden=!s;if(i)$(i).focus()};
+ const angka=s=>+s.replace(/\D/g,'')||0,rupiah=n=>n?'Rp'+n.toLocaleString('id-ID'):'';
+ // tanggal giliran ke-i sesudah w: m = minggu, b = bulan bertanggal sama, h = bulan berhari sama (misalnya Minggu kedua)
+ const maju=(w,j,i)=>{
+  const[y,m,d]=w.split('-').map(Number),n=+j.slice(1)*i;
+  if(j[0]==='m')return iso(new Date(y,m-1,d+n*7));
+  const akhir=new Date(y,m+n,0).getDate();if(j[0]==='b')return iso(new Date(y,m-1+n,Math.min(d,akhir)));
+  const beda=(new Date(y,m-1,d).getDay()-new Date(y,m-1+n,1).getDay()+7)%7;let x=1+beda+(Math.ceil(d/7)-1)*7;if(x>akhir)x-=7;
+  return iso(new Date(y,m-1+n,x))};
+ const wajar=w=>/^2[0-3]\d\d-/.test(w);
+ // giliran yang sudah lewat saat formulir dibuka (x.k) tidak ikut dijadwal ulang atau diacak
+ const jadwal=()=>{const w=$('eMulai').value;if(wajar(w))G.filter(x=>!x.k).forEach((x,i)=>x.w=maju(w,$('eJarak').value,i))};
+ const tukar=(a,b)=>{for(const k of['o','n','l'])[a[k],b[k]]=[b[k],a[k]]};
+ // yang bisa ditambahkan: masih hidup, bernama, dan belum menjadi peserta
+ const bisa=p=>!p.d&&p.n!==KOSONG&&!G.some(x=>x.o===p.id);
+ const grup=v=>{const[a,b]=v.split(':'),T=turunan(root);return(a==='semua'?[root,...T.map(x=>x.c)]:a==='gen'?T.filter(x=>x.g===+b&&x.c.t!=='istri').map(x=>x.c):[P[b],...turunan(P[b]).map(x=>x.c)]).filter(bisa)};
+ const isiGrup=()=>{
+  const o=(v,s)=>{const n=grup(v).length;return`<option value="${v}"${n?'':' disabled'}>${esc(s)} (${n} orang)</option>`},l=$('eGrup').value;
+  const gg=[...new Set(turunan(root).filter(x=>x.c.t!=='istri').map(x=>x.g))].sort((a,b)=>a-b);
+  $('eGrup').innerHTML=o('semua','Semua anggota')+`<optgroup label="Per generasi">${gg.map(i=>o('gen:'+i,'Semua '+rel(i).toLowerCase())).join('')}</optgroup><optgroup label="Per keluarga">${DATA.filter(p=>gen(p)===1).map(p=>o('kel:'+p.id,'Keluarga '+nama(p))).join('')}</optgroup>`;
+  const x=[...$('eGrup').options].find(x=>x.value===l&&!x.disabled)||[...$('eGrup').options].find(x=>!x.disabled);$('eGrup').value=x?x.value:'semua';
+  $('eGrupTambah').disabled=!x};
+ const masukkan=(p,n)=>{const w=$('eMulai').value;G.push({o:p?p.id:'',n:p?p.n:n,l:p?.r||'',w:wajar(w)?maju(w,$('eJarak').value,G.filter(x=>!x.k).length):'',k:false})};
+ const isiPeserta=()=>{
+  $('eJumlah').textContent=G.length?`Urutan giliran (${G.length} peserta)`:'Peserta dan urutan giliran';
+  const nanti=G.filter(x=>!x.k).length;$('eKocok').hidden=$('eKocokKet').hidden=nanti<2;$('eKosong').hidden=$('eAlat').hidden=!nanti;
+  $('eKosong').classList.remove('yakin');$('eKosong').textContent='Kosongkan peserta';isiGrup();
+  $('ePeserta').innerHTML=G.map((x,i)=>{const m=esc(namaG(x));return`<li data-i="${i}"><div class="orangnya"><b>${i+1}. ${m}${x.k?' (selesai)':''}</b><button type="button" data-a="naik" aria-label="Naikkan ${m}"${x.k||!i||G[i-1].k?' disabled':''}>↑</button><button type="button" data-a="turun" aria-label="Turunkan ${m}"${x.k||!G[i+1]||G[i+1].k?' disabled':''}>↓</button><button type="button" data-a="lepas" aria-label="Keluarkan ${m}">✕</button></div><div class="dua"><input type="date" data-a="w" aria-label="Tanggal giliran ${m}" value="${esc(x.w||'')}"><input data-a="l" aria-label="Tempat giliran ${m}" placeholder="Tempat" autocomplete="off" value="${esc(x.l||'')}"></div></li>`}).join('')};
+ const jenis=()=>{const a=$('eJenis').value==='arisan';$('eArisan').hidden=!a;$('eTempatKotak').hidden=a;$('eMulaiLabel').textContent=!a?'Tanggal':G.some(x=>x.k)?'Tanggal giliran berikutnya':'Tanggal giliran pertama';$('eNama').placeholder=a?'Arisan keluarga':'Halalbihalal'};
+ const bukaEvent=e=>{
+  ev=e;diubah=false;galatE('');G=(e?.g||[]).map(x=>({...x,k:!!x.w&&x.w<hariIni()}));
+  $('eJudul').textContent=e?'Ubah '+e.n:'Tambah event';$('eJenisKotak').hidden=!!e;$('eJenis').value=e?.j||'arisan';
+  $('eNama').value=e?.n||'';$('eJam').value=e?.t||'';$('eTempat').value=e?.l||'';$('eCatatan').value=e?.c||'';$('eIuran').value=rupiah(e?.i);
+  $('eJarak').value=e?.a||'h1';$('eMulai').value=(e?.j==='arisan'?G.find(x=>!x.k)?.w:e?.w)||'';
+  $('eCari').value='';saran();jenis();isiPeserta();fe.showModal();fe.scrollTop=0;if(!e)$('eNama').focus()};
+ const saran=()=>{
+  const s=rapi($('eCari').value),q=kunci(s),u=$('eSaran');u.hidden=!q;if(!q){u.innerHTML='';return}
+  const r=DATA.filter(p=>bisa(p)&&kunci(nama(p)+' '+pas(p)).includes(q)).slice(0,8);
+  u.innerHTML=r.map(p=>`<li><button type="button" data-o="${p.id}">${esc(nama(p))}<small>${P[p.p]?(p.t==='istri'?'Istri ':'Anak dari ')+esc(nama(P[p.p])):''}${p.s?'. Pasangan: '+esc(pas(p)):''}</small></button></li>`).join('')+`<li><button type="button" data-o="">Tambah “${esc(s)}”<small>Sebagai nama di luar daftar silsilah</small></button></li>`};
+ const ikut=b=>{
+  masukkan(P[b.dataset.o],rapi($('eCari').value));
+  diubah=true;galatE('');$('eCari').value='';saran();isiPeserta();$('eCari').focus()};
+ $('eGrupTambah').onclick=()=>{grup($('eGrup').value).forEach(p=>masukkan(p));diubah=true;galatE('');saran();isiPeserta()};
+ $('eKosong').onclick=()=>{const b=$('eKosong');if(!b.classList.contains('yakin')){b.classList.add('yakin');b.textContent='Klik lagi untuk mengosongkan';return}G=G.filter(x=>x.k);diubah=true;saran();isiPeserta();$('eGrup').focus()};
+ $('evTambah').onclick=()=>bukaEvent();
+ $('evDaftar').onclick=async e=>{
+  const b=e.target.closest('button');if(!b)return;const x=EVEN.find(v=>v.id===(b.dataset.ubah||b.dataset.hapus));if(!x)return;
+  if(b.dataset.ubah)return bukaEvent(x);
+  if(!b.classList.contains('yakin')){b.classList.add('yakin');b.textContent='Klik lagi untuk menghapus';return}
+  if(proses)return;proses=true;
+  const aman=await catat({id:'/'+x.id,buang:true,u:Date.now()});proses=false;EVEN.splice(EVEN.indexOf(x),1);selesaiE(aman,x.n+' sudah dihapus.')};
+ const selesaiE=(aman,s)=>{selesai(aman,s);$('simpanan').scrollIntoView({block:'nearest'})};
+ fe.addEventListener('input',()=>diubah=true);
+ fe.oncancel=e=>{if(diubah){e.preventDefault();galatE('Isian belum disimpan. Klik Batal untuk menutup tanpa menyimpan.')}};
+ $('eBatal').onclick=()=>fe.close();
+ $('eJenis').onchange=jenis;
+ $('eMulai').onchange=$('eJarak').onchange=()=>{jadwal();isiPeserta()};
+ $('eIuran').onchange=()=>$('eIuran').value=rupiah(angka($('eIuran').value));
+ $('eCari').oninput=saran;
+ $('eCari').onkeydown=e=>{const b=$('eSaran').querySelector('button');if(e.key==='Enter'){e.preventDefault();if(b)ikut(b)}if(e.key==='ArrowDown'&&b){e.preventDefault();b.focus()}if(e.key==='Escape'&&$('eCari').value){e.preventDefault();$('eCari').value='';saran()}};
+ $('eSaran').onkeydown=e=>{const l=[...$('eSaran').querySelectorAll('button')],i=l.indexOf(document.activeElement);if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();(l[i+(e.key==='ArrowDown'?1:-1)]||$('eCari')).focus()}};
+ $('eSaran').onclick=e=>{const b=e.target.closest('button');if(b)ikut(b)};
+ $('ePeserta').oninput=e=>{const i=e.target.closest('li')?.dataset.i;if(i)G[i][e.target.dataset.a]=e.target.value};
+ // tanggal melekat pada urutan, sedangkan tempat mengikuti orangnya
+ $('ePeserta').onclick=e=>{
+  const b=e.target.closest('button');if(!b)return;const i=+b.closest('li').dataset.i,a=b.dataset.a;let j=i;diubah=true;
+  if(a==='lepas'){if(G[i].k)G.splice(i,1);else{for(;G[j+1]&&!G[j+1].k;j++)tukar(G[j],G[j+1]);G.splice(j,1)}isiPeserta();$('eCari').focus({preventScroll:true});return}
+  j=a==='naik'?i-1:i+1;tukar(G[i],G[j]);isiPeserta();
+  const l=$('ePeserta').children[j],t=l.querySelector(`[data-a=${a}]`);(t.disabled?l.querySelector('[data-a=naik]:enabled,[data-a=turun]:enabled'):t)?.focus()};
+ $('eKocok').onclick=()=>{const L=G.filter(x=>!x.k);for(let i=L.length-1;i>0;i--)tukar(L[i],L[Math.floor(Math.random()*(i+1))]);diubah=true;isiPeserta()};
+ fe.querySelector('form').onsubmit=async e=>{
+  e.preventDefault();if(proses)return;
+  const ar=$('eJenis').value==='arisan',n=rapi($('eNama').value),w=$('eMulai').value,c=$('eCatatan').value.trim(),l=rapi($('eTempat').value);
+  if(!n)return galatE('Nama event belum diisi.','eNama');
+  if(ar&&$('eCari').value.trim())return galatE('Nama di kotak Tambah satu per satu belum ditambahkan. Pilih dari daftar, atau kosongkan.','eCari');
+  if(ar&&G.length<2)return galatE('Arisan perlu paling sedikit dua peserta.','eGrup');
+  const tg=ar?G.map(x=>x.w):[w];if(tg.some(x=>x&&!wajar(x)))return galatE('Ada tanggal yang belum benar. Periksa tahunnya.');
+  if([n,c,l,...(ar?G.flatMap(x=>[x.n,x.l||'']):[])].some(s=>/(\+?62|0)[\s.-]?8(?:[\s.-]?\d){7,}/.test(s)))return galatE('Isian event tampil di situs online, jadi nomor HP tidak boleh dicantumkan.');
+  proses=true;
+  const d={id:ev?.id||'e'+Date.now().toString(36),j:ar?'arisan':'acara',n,t:$('eJam').value,c,u:Date.now(),
+   ...(ar?{i:angka($('eIuran').value),a:$('eJarak').value,g:G.map(x=>({o:x.o,n:P[x.o]?.n||x.n,w:x.w||'',l:rapi(x.l||'')}))}:{w,l})};
+  const aman=await catat({id:'/'+d.id,ev:d,u:d.u});proses=false;
+  if(ev)EVEN[EVEN.indexOf(ev)]=d;else EVEN.push(d);fe.close();selesaiE(aman,n+(ev?' sudah diubah.':' sudah ditambahkan.'))};
  const status=s=>{$('simpanan').hidden=false;$('status').textContent=s};
  // dibuka lewat Buka Admin.cmd: simpan dan unggah langsung, tanpa memilih berkas
  const ADMIN=location.protocol==='http:';
  if(ADMIN){$('simpanOnline').textContent='Simpan dan unggah ke online';status('Mode admin. Tombol unggah menyimpan berkas lalu memperbarui situs online.')}
  if(berubah)status('Ada perubahan yang belum masuk ke berkas ini.');
  let versi='';if(ADMIN)fetch('/versi').then(r=>r.json()).then(d=>versi=d.versi||'').catch(()=>{});
- const masukBerkas=()=>{const s=Object.fromEntries(DATA.map(p=>[p.id,p.u||0]));return async()=>{
+ const masukBerkas=()=>{const s=Object.fromEntries([...DATA.map(p=>[p.id,p.u||0]),...EVEN.map(e=>['/'+e.id,e.u||0])]);return async()=>{
   try{for(const x of await catatan())if(x.buang?!(x.id in s):s[x.id]>=x.u)await janji(gudang.transaction('ubah','readwrite').objectStore('ubah').delete(x.id))}catch{}}};
  const susun=online=>{
   const d=DATA.map(({k,...p})=>{if(online){delete p.h;delete p.u}return p});
   const a=ASLI.indexOf('const DATA=')+11,z=ASLI.indexOf(';\n',a);
-  const t=ASLI.slice(0,a)+JSON.stringify(d).replace(/</g,'\\u003c')+ASLI.slice(z)+'\n';
+  const a2=ASLI.indexOf('const EVEN=',z)+11,z2=ASLI.indexOf(';\n',a2),teks=x=>JSON.stringify(x).replace(/</g,'\\u003c');
+  const t=ASLI.slice(0,a)+teks(d)+ASLI.slice(z,a2)+teks(EVEN.map(({u,...e})=>online?e:{...e,u}))+ASLI.slice(z2)+'\n';
   return online?t.replace('const EDIT=true','const EDIT=false'):t};
  const tulis=async(nm,isi)=>{
   const bl=new Blob([isi],{type:'text/html'});
